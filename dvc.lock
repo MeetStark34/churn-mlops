@@ -5,8 +5,8 @@ stages:
     deps:
     - path: data/raw/customers.csv
       hash: md5
-      md5: 9006d1924cf0f7dacc4f1a5eedb22610
-      size: 319495
+      md5: 32310455cb8eddecaea225deaa6c04b2
+      size: 330710
     - path: src/churn/prepare.py
       hash: md5
       md5: cc82dbad6e165c5b80ea4ec889da9351
@@ -25,19 +25,19 @@ stages:
     outs:
     - path: data/processed/test.csv
       hash: md5
-      md5: f5e38419900ee81617c9596aa382f41c
-      size: 63778
+      md5: f86377f92ac31c3eb6c6402540497f03
+      size: 65585
     - path: data/processed/train.csv
       hash: md5
-      md5: 3f138d10b47ff00bb2c88ed87a45fcef
-      size: 254287
+      md5: 69268617f60550df6297122c035d7a45
+      size: 263624
   train:
     cmd: python -m churn.train
     deps:
     - path: data/processed/train.csv
       hash: md5
-      md5: 3f138d10b47ff00bb2c88ed87a45fcef
-      size: 254287
+      md5: 69268617f60550df6297122c035d7a45
+      size: 263624
     - path: src/churn/features.py
       hash: md5
       md5: 7050d4c9fb24874c8e294d5e656db870
@@ -63,22 +63,22 @@ stages:
     outs:
     - path: models/metadata.json
       hash: md5
-      md5: a25b72c3a711b5134aac3e7b9afa89a1
+      md5: c3db9450369114c3d506fb8c4131fb59
       size: 489
     - path: models/model.joblib
       hash: md5
-      md5: 007d3386ac3d28e8e5f6a6d5d7788973
+      md5: b13440130507fb64ee06bfceed15e352
       size: 4858
   evaluate:
     cmd: python -m churn.evaluate
     deps:
     - path: data/processed/test.csv
       hash: md5
-      md5: f5e38419900ee81617c9596aa382f41c
-      size: 63778
+      md5: f86377f92ac31c3eb6c6402540497f03
+      size: 65585
     - path: models/model.joblib
       hash: md5
-      md5: 007d3386ac3d28e8e5f6a6d5d7788973
+      md5: b13440130507fb64ee06bfceed15e352
       size: 4858
     - path: src/churn/evaluate.py
       hash: md5
@@ -92,5 +92,5 @@ stages:
     outs:
     - path: reports/metrics.json
       hash: md5
-      md5: b6a4bd755a4d7632ada9a4f4c942d7bc
-      size: 104
+      md5: bca2aa62657558feaad2d061fa215072
+      size: 102

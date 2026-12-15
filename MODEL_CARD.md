@@ -1,10 +1,11 @@
-# Model card: churn-classifier v2
+# Model card: churn-classifier v3
 
 ## Model details
 
 Logistic regression (C = 1.0) in a scikit-learn pipeline (ratio features, scaling, one-hot
-encoding). Trained on 2026-12-15 by the ML team. MLflow run `23cdf1c4dbf64eca979dcd5a5f9808eb`,
-Git commit `2518086`. Registry alias: `@champion`.
+encoding). Trained on 2026-12-15 by the ML team on data-v2. MLflow run `b9faa6deab4547a88066c7d755d3cd74`.
+Registry alias: `@champion` (replaces v2; rollback: `uv run python -m churn.registry alias
+champion 2`, then `make export` and `docker compose up --build -d api`).
 
 ## Intended use
 
@@ -18,8 +19,8 @@ business customers or for new customers in their first month (no history).
 
 ## Training data
 
-CRM export of 5 000 customers (DVC tag `data-v1`), 80 % for training (4 000 customers)
-after removing duplicates. Churn rate 27 %.
+CRM export of 5 000 customers after the price increase (DVC tag `data-v2`), 80 % for
+training (4 000 customers) after removing duplicates. Churn rate 31 %.
 
 ## Evaluation data
 
@@ -30,18 +31,18 @@ selection.
 
 | Metric | Value |
 |---|---|
-| ROC AUC (test) | 0.857 |
-| ROC AUC (5-fold cross-validation, training set) | 0.824 |
-| Precision / recall at threshold 0.5 | 0.70 / 0.52 |
-| ROC AUC seniors (169 customers) vs others | 0.844 vs 0.859 (gap about 0.015) |
-| Paired bootstrap vs v1 (test set) | +0.0143, 95 % interval [+0.0057, +0.0231] |
+| ROC AUC (test set of data-v2) | 0.871 |
+| ROC AUC (5-fold cross-validation, training set) | 0.876 |
+| Precision / recall at threshold 0.5 | 0.70 / 0.63 |
+| ROC AUC on the week after the price increase (600 customers) | 0.894 (v2: 0.796) |
+| Paired bootstrap vs v2 (same week) | +0.0983, 95 % interval [+0.0624, +0.1367] |
 
 ## Limitations
 
 Trained on one year of data; performance will degrade if prices, offers or the
 support process change (drift monitoring in place). Probabilities are not calibrated
-for business forecasting. On one production week (600 customers) v2 cannot be told
-apart from v1 (bootstrap interval contains 0).
+for business forecasting. Trained on the post-increase market only: on a week of the old
+market its ROC AUC is lower (see Lab 4.3 Step 5); retrain if the price change is reverted.
 
 ## Ethical considerations
 
