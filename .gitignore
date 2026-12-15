@@ -26,3 +26,5 @@ data/production/
 
 # Runtime outputs
 logs/
+# Exported from the registry for the shadow and canary of Lab 4.4 (rebuilt, never committed)
+models/legacy/
