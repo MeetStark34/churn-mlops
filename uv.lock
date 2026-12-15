@@ -591,6 +591,7 @@ dependencies = [
     { name = "python-dateutil" },
     { name = "pyyaml" },
     { name = "scikit-learn" },
+    { name = "scipy" },
     { name = "uvicorn" },
 ]
 
@@ -628,6 +629,7 @@ requires-dist = [
     { name = "python-dateutil", specifier = "<3" },
     { name = "pyyaml", specifier = ">=6.0" },
     { name = "scikit-learn", specifier = ">=1.5" },
+    { name = "scipy", specifier = ">=1.13" },
     { name = "shap", marker = "extra == 'train'", specifier = ">=0.46" },
     { name = "uvicorn", specifier = ">=0.30" },
 ]
