@@ -65,7 +65,9 @@ def main() -> None:
     # metrics.json is a DVC "metrics" output: small, kept in Git, compared with
     # "dvc metrics diff" between commits and in pull requests.
     REPORTS_DIR.mkdir(exist_ok=True)
-    (REPORTS_DIR / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
+    (REPORTS_DIR / "metrics.json").write_text(
+        json.dumps(metrics, indent=2) + "\n", newline="\n"
+    )  # LF on every OS: Git restores LF
     metadata = json.loads(Path("models/metadata.json").read_text())
     log_to_mlflow(metadata["run_id"], metrics)
     # One summary line in the logs of DVC and CI.

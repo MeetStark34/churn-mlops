@@ -44,8 +44,8 @@ stages:
       size: 5051
     - path: src/churn/train.py
       hash: md5
-      md5: 399d1efb4d3b2fdb8b583f74664ef462
-      size: 5352
+      md5: 238e1f8dae577296a772aaec1658d5e6
+      size: 5415
     params:
       params.yaml:
         mlflow:
@@ -63,8 +63,8 @@ stages:
     outs:
     - path: models/metadata.json
       hash: md5
-      md5: f6271f6d5370f403103b91b4f3121734
-      size: 503
+      md5: 3743537225d4887e2a7741dff3fc2aaf
+      size: 483
     - path: models/model.joblib
       hash: md5
       md5: 803949428c742b38ac3c5ce9b39af800
@@ -82,8 +82,8 @@ stages:
       size: 5727371
     - path: src/churn/evaluate.py
       hash: md5
-      md5: b70a8662a8a45f79e961a065a376eea0
-      size: 3537
+      md5: 9249e4065ffec8fe8686f43d0cd40962
+      size: 3600
     params:
       params.yaml:
         evaluate:
@@ -92,5 +92,5 @@ stages:
     outs:
     - path: reports/metrics.json
       hash: md5
-      md5: 69b0671e4748d46044919001c9a87507
-      size: 111
+      md5: 207c141e01748653bf635cd65a10ebe6
+      size: 104

@@ -1,12 +1,12 @@
 {
   "model_name": "churn-classifier",
   "algorithm": "random_forest",
-  "run_id": "d354d916b02c41ef872a609ef95e65af",
-  "model_uri": "models:/m-5268bf8dbc944402badec84bdf22c1ec",
+  "run_id": "78cfecd7552c4c398eccd92016c77b58",
+  "model_uri": "models:/m-de572643dfb04a86ab77a37c9b913611",
   "cv_roc_auc": 0.8085,
   "train_rows": 4000,
-  "git_commit": "e1d98e2",
-  "trained_at": "2026-12-15T21:17:37+00:00",
+  "git_commit": "873350b",
+  "trained_at": "2026-12-15T21:23:13+00:00",
   "features": [
     "tenure_months",
     "monthly_charges",

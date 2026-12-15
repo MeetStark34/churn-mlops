@@ -115,7 +115,9 @@ def main() -> None:
         "trained_at": datetime.now(UTC).isoformat(timespec="seconds"),  # when, in UTC
         "features": FEATURES,
     }
-    (MODEL_DIR / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n")
+    (MODEL_DIR / "metadata.json").write_text(
+        json.dumps(metadata, indent=2) + "\n", newline="\n"
+    )  # LF on every OS: Git restores LF
     # The run id links this line of the logs to the run in the MLflow UI.
     print(f"train: {model_name} cv_roc_auc={cv_auc:.4f} run_id={run.info.run_id}")
 
