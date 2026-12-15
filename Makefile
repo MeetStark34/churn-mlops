@@ -31,5 +31,9 @@ export: ## Export @champion to models/champion for the serving image
 	# --alias: which version to export; --out: the folder the serving image copies.
 	uv run python -m churn.registry export --alias champion --out models/champion
 
+serve: ## Run the API locally with auto-reload on http://localhost:8000/docs
+	MODEL_PATH=models/champion/model.joblib PREDICTION_LOG=logs/predictions.jsonl \
+	uv run uvicorn churn.api:app --reload --port 8000
+
 # These targets are commands, not files: always run them.
-.PHONY: help install data pipeline mlflow-ui tune register promote export
+.PHONY: help install data pipeline mlflow-ui tune register promote export serve
