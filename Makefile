@@ -42,5 +42,13 @@ docker-build: ## Build the serving image with the champion model
 docker-run: ## Run the serving image on port 8000
 	docker run --rm -p 8000:8000 churn-api:local
 
+# logs/ must exist before the bind mount of docker-compose.yml.
+up: ## Start API + Prometheus + Grafana
+	mkdir -p logs
+	docker compose up --build -d   # rebuild the API image if needed, run in the background
+
+down: ## Stop the stack
+	docker compose down            # stop and remove the containers (the data of logs/ stays)
+
 # These targets are commands, not files: always run them.
-.PHONY: help install data pipeline mlflow-ui tune register promote export serve docker-build docker-run
+.PHONY: help install data pipeline mlflow-ui tune register promote export serve docker-build docker-run up down
