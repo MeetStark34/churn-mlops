@@ -15,6 +15,8 @@ data: ## Generate the raw dataset (stands in for the CRM export)
 pipeline: ## Run the DVC pipeline: prepare, train and evaluate
 	uv run dvc repro
 	uv run dvc metrics show
+mlflow-ui: ## Open the MLflow UI on http://localhost:5000
+	uv run mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5000
 
 # These targets are commands, not files: always run them.
-.PHONY: help install data pipeline
+.PHONY: help install data pipeline mlflow-ui
