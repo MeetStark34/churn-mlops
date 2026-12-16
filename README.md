@@ -1,8 +1,6 @@
 # churn-mlops
 
-A customer churn model taken from a notebook to a monitored production service, built lab by lab
-during the Aivancity MLOps course: packaging, data validation, tests, DVC, MLflow, model registry,
-FastAPI, Docker, CI/CD, Kubernetes, monitoring, drift detection, retraining, and canary releases.
+A customer churn model taken from a notebook to a monitored production service, built lab by lab during the Aivancity MLOps course: packaging, data validation, tests, DVC, MLflow, model registry, FastAPI, Docker, CI/CD, Kubernetes, monitoring, drift detection, retraining, and canary releases.
 
 ## Current state
 
@@ -46,10 +44,9 @@ The model card is in [MODEL_CARD.md](MODEL_CARD.md).
 
 ## Reproduce from a fresh clone
 
-Requires [uv](https://docs.astral.sh/uv/) and Git (Docker for the image). The commands work in
-PowerShell as well as in a POSIX shell.
+Requires [uv](https://docs.astral.sh/uv/) and Git (Docker for the image). The commands work in PowerShell as well as in a POSIX shell.
 
-```
+```bash
 git clone https://github.com/MeetStark34/churn-mlops.git
 cd churn-mlops
 uv sync --extra train
@@ -59,34 +56,22 @@ uv run dvc metrics show
 uv run pytest
 ```
 
-The DVC remote of this project is a folder on the author's machine, so `dvc pull` is not available
-from a clone. The fourth line regenerates `data-v2` from its seed instead. On Windows it gives the
-file DVC tracks byte for byte; on other systems, the line endings of the CSV may differ, but not the
-data. `dvc metrics show` should report a ROC AUC of 0.8714. For the first data version (`data-v1`,
-ROC AUC 0.8571, the data CI uses), replace `--seed 2026 --drift 1.0` with `--seed 42`.
+The DVC remote of this project is a folder on the author's machine, so `dvc pull` is not available from a clone. The fourth line regenerates `data-v2` from its seed instead. On Windows it gives the file DVC tracks byte for byte; on other systems, the line endings of the CSV may differ, but not the data. `dvc metrics show` should report a ROC AUC of 0.8714. For the first data version (`data-v1`, ROC AUC 0.8571, the data CI uses), replace `--seed 2026 --drift 1.0` with `--seed 42`.
 
 Serve the trained model:
 
-```
+```bash
 uv run uvicorn churn.api:app --port 8000
 docker build -t churn-api .
 docker run --rm -p 8000:8000 churn-api
 ```
 
-The API documentation is then on http://localhost:8000/docs. `docker compose up --build -d` starts
-the API with Prometheus and Grafana; Grafana is on http://localhost:3000. On Linux and macOS, the
-[Makefile](Makefile) wraps these commands (`make help`).
+The API documentation is then on http://localhost:8000/docs. `docker compose up --build -d` starts the API with Prometheus and Grafana; Grafana is on http://localhost:3000. On Linux and macOS, the [Makefile](Makefile) wraps these commands (`make help`).
 
 ## Notes
 
-- The MLflow tracking database and the model registry (`mlflow.db`) are local and not in Git. The
-  promotion history is recorded in [MODEL_CARD.md](MODEL_CARD.md).
-- `dvc queue` workers never started on Windows, so the depth sweep of Lab 2.1 ran its experiments
-  one at a time with `dvc exp run`.
-- [k8s/deployment.yaml](k8s/deployment.yaml) adds a 5-second `preStop` hook to the course version:
-  without it, a rolling update under load refused about 0.3 % of requests on kind; with it, none.
-- The weekly schedule of [drift-check.yml](.github/workflows/drift-check.yml) is commented out: the
-  workflow is a design exercise and has no data platform to read from on GitHub.
-- Branch protection for `main` (Lab 3.3 Step 5) is not active: GitHub refuses branch rules on a
-  private repository of a free account. Pull request #2 shows the failing `train` check that the
-  rule would turn into a blocked merge.
+- The MLflow tracking database and the model registry (`mlflow.db`) are local and not in Git. The promotion history is recorded in [MODEL_CARD.md](MODEL_CARD.md).
+- `dvc queue` workers never started on Windows, so the depth sweep of Lab 2.1 ran its experiments one at a time with `dvc exp run`.
+- [k8s/deployment.yaml](k8s/deployment.yaml) adds a 5-second `preStop` hook to the course version: without it, a rolling update under load refused about 0.3 % of requests on kind; with it, none.
+- The weekly schedule of [drift-check.yml](.github/workflows/drift-check.yml) is commented out: the workflow is a design exercise and has no data platform to read from on GitHub.
+- Branch protection for `main` (Lab 3.3 Step 5) is not active: GitHub refuses branch rules on a private repository of a free account. Pull request #2 shows the failing `train` check that the rule would turn into a blocked merge.
